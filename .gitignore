@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.chroma/
+.deepeval/
+.pytest_cache/
+node_modules/
+reports/
+promptfoo/output/
+promptfoo/tests.generated.yaml
+output/

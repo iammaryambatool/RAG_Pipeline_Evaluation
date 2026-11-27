@@ -1,0 +1,43 @@
+# Compare retriever configurations side by side.
+#   npm run pf:retriever     then     npm run pf:view
+#
+# Each provider column is one retriever setup; each row is one golden question.
+description: Retriever comparison
+
+prompts:
+  - '{{query}}'
+
+providers:
+  - id: file://provider.py
+    label: vector-top3
+    config: { mode: retrieve, retrieval_mode: vector, top_k: 3 }
+  - id: file://provider.py
+    label: vector-top5
+    config: { mode: retrieve, retrieval_mode: vector, top_k: 5 }
+  - id: file://provider.py
+    label: vector-top5-chunk400
+    config: { mode: retrieve, retrieval_mode: vector, top_k: 5, chunk_size: 400, chunk_overlap: 50 }
+  - id: file://provider.py
+    label: agentic-top5
+    config: { mode: retrieve, retrieval_mode: agentic, top_k: 5 }
+
+defaultTest:
+  options:
+    provider: file://grader.py      # Claude is the judge for model-graded checks
+  assert:
+    # Deterministic: Hit@k, Recall@k, Precision@k, MRR, nDCG against expected_docs
+    - type: python
+      value: file://asserts/retrieval_metrics.py
+    # LLM judge: how much of the retrieved text is relevant to the question
+    - type: context-relevance
+      threshold: 0.3
+      contextTransform: 'context.metadata.context'
+    # LLM judge: do the retrieved chunks contain the facts in the expected answer
+    - type: context-recall
+      value: '{{expected_answer}}'
+      threshold: 0.7
+      contextTransform: 'context.metadata.context'
+
+tests: file://tests.generated.yaml
+
+outputPath: promptfoo/output/retriever-results.json   # relative to the folder promptfoo is run from (project root)

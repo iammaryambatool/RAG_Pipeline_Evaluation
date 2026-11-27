@@ -1,0 +1,15 @@
+{
+  "name": "rag-eval-pipeline",
+  "private": true,
+  "scripts": {
+    "pf:tests": ".venv\\Scripts\\python.exe scripts/build_promptfoo_tests.py",
+    "pf:free": "npm run pf:tests && promptfoo eval -c promptfoo/retriever-free.yaml --env-file .env",
+    "pf:pilot": "npm run pf:tests && promptfoo eval -c promptfoo/retriever-pilot.yaml --env-file .env",
+    "pf:retriever": "npm run pf:tests && promptfoo eval -c promptfoo/retriever.yaml --env-file .env",
+    "pf:rag": "npm run pf:tests && promptfoo eval -c promptfoo/rag.yaml --env-file .env",
+    "pf:view": "promptfoo view"
+  },
+  "devDependencies": {
+    "promptfoo": "^0.126.0"
+  }
+}

@@ -1,0 +1,18 @@
+description: Free check (no LLM calls)
+prompts:
+  - '{{query}}'
+providers:
+  - id: file://provider.py
+    label: vector-top3
+    config: { mode: retrieve, retrieval_mode: vector, top_k: 3 }
+  - id: file://provider.py
+    label: vector-top5
+    config: { mode: retrieve, retrieval_mode: vector, top_k: 5 }
+  - id: file://provider.py
+    label: vector-top5-chunk400
+    config: { mode: retrieve, retrieval_mode: vector, top_k: 5, chunk_size: 400, chunk_overlap: 50 }
+defaultTest:
+  assert:
+    - type: python
+      value: file://asserts/retrieval_metrics.py
+tests: file://tests.generated.yaml

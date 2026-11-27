@@ -1,0 +1,610 @@
+# Golden dataset built from the VA.gov Health care section (https://www.va.gov/health-care/ and its submenu pages).
+#   id              unique id
+#   question        what a user would ask
+#   expected_docs   doc_ids (markdown file names in data/docs without .md) that MUST be retrieved
+#   expected_answer reference answer taken from the page text, used by the LLM judge
+#   tags            single-doc | multi-doc | paraphrase | numeric
+# Pages fetched 2026-11-27. VA.gov content (e.g. copay rates) changes, so re-fetch and re-check periodically.
+
+- id: va01
+  question: Who is eligible for VA health care?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: Veterans who served in the active military, naval, or air service and did not receive a dishonorable discharge may be eligible.
+  tags:
+  - single-doc
+- id: va02
+  question: I enlisted in 1990. How long did I have to serve to qualify for VA health care?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: Veterans who enlisted after September 7, 1980 (or entered active duty after October 16, 1981) generally need 24 continuous months or the full period they were called to active duty, unless they were discharged for a service-caused or aggravated disability, a hardship or early out, or served before September 7, 1980.
+  tags:
+  - paraphrase
+  - single-doc
+- id: va03
+  question: I was in the National Guard but only did training. Can I get VA health care?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: Reserve and National Guard members must have been called to active duty by a federal order and completed the full period. Active-duty status for training purposes only does not qualify.
+  tags:
+  - paraphrase
+  - single-doc
+- id: va04
+  question: How many priority groups does VA use and what do they affect?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: Applicants are assigned 1 of 8 priority groups. The group may affect how soon VA signs you up and how much, if anything, you pay toward care.
+  tags:
+  - numeric
+  - single-doc
+- id: va05
+  question: Does having private insurance reduce the VA health benefits I can get?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: No. Other health insurance coverage does not affect the VA health care benefits you can get.
+  tags:
+  - single-doc
+- id: va06
+  question: How long do combat Veterans from Iraq or Afghanistan get free care for service-related conditions after discharge?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: OEF/OIF/OND combat Veterans can receive free medical care for any condition related to their Iraq or Afghanistan service for 10 years after discharge.
+  tags:
+  - numeric
+  - single-doc
+- id: va07
+  question: Which service at Camp Lejeune qualifies me for enhanced VA health care eligibility?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: Serving at least 30 days at Camp Lejeune between August 1, 1953 and December 31, 1987.
+  tags:
+  - single-doc
+- id: va08
+  question: I got an other than honorable discharge. Is there any way to qualify?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: You may not be eligible, but you can apply for a discharge upgrade or ask for a VA Character of Discharge review.
+  tags:
+  - paraphrase
+  - single-doc
+- id: va09
+  question: Which Gulf War dates give enhanced eligibility for VA health care?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  expected_answer: Serving in Southwest Asia during the Gulf War between August 2, 1990 and November 11, 1998.
+  tags:
+  - single-doc
+- id: va10
+  question: I'm a Veteran who isn't eligible for VA health care. Can I still get any mental health help?
+  expected_docs:
+  - va-gov-health-care-eligibility
+  - va-gov-health-care-health-needs-conditions-mental-health
+  expected_answer: Yes. Some services, such as care for PTSD, other mental health problems and military sexual trauma, may still be available. Vet Centers and the Veterans Crisis Line can be used regardless of enrollment, and the VA hotline can explain other care options.
+  tags:
+  - multi-doc
+  - paraphrase
+- id: va11
+  question: What information do I need to gather before applying for VA health care?
+  expected_docs:
+  - va-gov-health-care-how-to-apply
+  expected_answer: Social Security numbers for you, your spouse and dependents; discharge papers (DD214) and service history including toxin exposure; insurance card information; previous year's gross household income; and deductible expenses.
+  tags:
+  - single-doc
+- id: va12
+  question: What form do I fill out to apply for VA health care by mail?
+  expected_docs:
+  - va-gov-health-care-how-to-apply
+  expected_answer: The Application for Health Benefits (VA Form 10-10EZ), mailed to the Health Eligibility Center, PO Box 5207, Janesville, WI 53547-5207.
+  tags:
+  - single-doc
+- id: va13
+  question: In what ways can I apply for VA health care?
+  expected_docs:
+  - va-gov-health-care-how-to-apply
+  expected_answer: Online, by phone, by mail, in person at a VA medical center or clinic, or with the help of an accredited attorney, claims agent or VSO representative.
+  tags:
+  - single-doc
+- id: va14
+  question: My application form was signed with an X. Is anything else needed?
+  expected_docs:
+  - va-gov-health-care-how-to-apply
+  expected_answer: If you sign with an X, 2 people you know must witness your signature and also sign and print their names on the form.
+  tags:
+  - single-doc
+- id: va15
+  question: Which form do I use if I need extended care like adult day healthcare or respite care?
+  expected_docs:
+  - va-gov-health-care-how-to-apply
+  expected_answer: Application for Extended Care Services (VA Form 10-10EC).
+  tags:
+  - single-doc
+- id: va16
+  question: I applied a week ago and haven't heard anything. Should I apply again?
+  expected_docs:
+  - va-gov-health-care-after-you-apply
+  - va-gov-health-care-how-to-apply
+  expected_answer: 'No. If more than a week has passed, don''t apply again; call the toll-free hotline at 877-222-8387 (TTY: 711).'
+  tags:
+  - multi-doc
+  - paraphrase
+- id: va17
+  question: What happens once my VA health care application is approved?
+  expected_docs:
+  - va-gov-health-care-after-you-apply
+  expected_answer: You get a welcome call from VA, receive the Veterans Health Benefits Handbook by mail, get your Veteran Health Identification Card, and go to your first VA doctor's appointment.
+  tags:
+  - single-doc
+- id: va18
+  question: How long do I have to submit evidence if VA says I might lose my enrollment?
+  expected_docs:
+  - va-gov-health-care-after-you-apply
+  expected_answer: You have 60 days from the date you received the letter to send evidence, and you keep your VA health care benefits during those 60 days.
+  tags:
+  - numeric
+  - single-doc
+- id: va19
+  question: How do I cancel my VA health care enrollment?
+  expected_docs:
+  - va-gov-health-care-after-you-apply
+  expected_answer: Submit a signed and dated document (like a letter) saying you want to cancel, either at a VA medical center or by mail to the VA Health Eligibility Center, 2957 Clairmont Road, Atlanta, GA 30329. Canceling may affect Affordable Care Act coverage requirements if you have no other coverage.
+  tags:
+  - single-doc
+- id: va20
+  question: If my application was denied, what can I do?
+  expected_docs:
+  - va-gov-health-care-after-you-apply
+  expected_answer: You can request a decision review; the denial letter explains the reason and how to request one.
+  tags:
+  - single-doc
+- id: va21
+  question: How can I update my income or dependents after I'm enrolled?
+  expected_docs:
+  - va-gov-health-care-update-health-information
+  expected_answer: Update online by signing in to VA.gov, by phone through the Health Eligibility Center, by mail with the Health Benefits Update Form (VA Form 10-10EZR), or in person at a VA health facility.
+  tags:
+  - single-doc
+- id: va22
+  question: Can I use the Health Benefits Update Form to apply for VA health care?
+  expected_docs:
+  - va-gov-health-care-update-health-information
+  expected_answer: No. The form can only be used to update information after you're enrolled.
+  tags:
+  - single-doc
+- id: va23
+  question: Why does VA ask about my other health insurance?
+  expected_docs:
+  - va-gov-health-care-update-health-information
+  expected_answer: VA has to bill private health insurance for care, supplies or medicine for non-service-connected conditions. VA doesn't bill Medicare or Medicaid but may bill Medicare supplemental insurance. Other insurance doesn't affect your VA benefits.
+  tags:
+  - single-doc
+- id: va24
+  question: What documents can I send to support my toxin or hazard exposure history?
+  expected_docs:
+  - va-gov-health-care-update-health-information
+  expected_answer: DD214, DD215 or other separation documents, other service records, military orders or unit histories, a written or buddy statement, and photos, journal entries or news articles. Documents are optional.
+  tags:
+  - single-doc
+- id: va25
+  question: How much is a primary care outpatient copay for a Veteran without a 10% or higher service-connected rating?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: $15 for primary care services.
+  tags:
+  - numeric
+  - single-doc
+- id: va26
+  question: What do I pay to see a specialist or get an MRI at VA?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: $50 for specialty care visits and $50 for specialty tests such as MRI or CT scans.
+  tags:
+  - numeric
+  - single-doc
+- id: va27
+  question: What is the yearly cap on medication copays?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: Once you've been charged $700 in medication copays in a calendar year, you pay no more that year.
+  tags:
+  - numeric
+  - single-doc
+- id: va28
+  question: How much does a tier 1 generic prescription cost?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: Tier 1 preferred generic prescriptions cost $5, $10 or $15 depending on the days of supply.
+  tags:
+  - numeric
+  - single-doc
+- id: va29
+  question: Do priority group 1 Veterans pay for medications?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: No. Priority group 1 Veterans (for example rated 50% or more service-connected, unemployable, or Medal of Honor recipients) pay no medication copays.
+  tags:
+  - single-doc
+- id: va30
+  question: Is a flu shot subject to a copay at urgent care?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: No. If you only get a flu shot at your visit you pay no copay, regardless of priority group.
+  tags:
+  - single-doc
+- id: va31
+  question: What are the urgent care requirements and copay for priority group 7 or 8?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: You must be enrolled in VA health care and have received VA care within the past 24 months. Priority groups 7 and 8 pay $30 per visit.
+  tags:
+  - numeric
+  - single-doc
+- id: va32
+  question: Are lab tests and X-rays free at VA?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: Yes. No copay is charged for X-rays, lab tests or preventive tests and services such as screenings and immunizations.
+  tags:
+  - single-doc
+- id: va33
+  question: How much is the inpatient copay for the first 90 days for priority group 7?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: $347.20 copay plus $2 per day for the first 90 days in a 365-day period (priority group 8 pays $1,736 plus $10 per day).
+  tags:
+  - numeric
+  - single-doc
+- id: va34
+  question: Do I pay for my first few mental health visits?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: Eligible Veterans may not pay an outpatient copay for their first 3 visits in a calendar year with a qualified mental health provider, for visits between June 27, 2023 and December 29, 2027.
+  tags:
+  - numeric
+  - single-doc
+- id: va35
+  question: How long is extended or long-term care copay-free?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: No copay for the first 21 days of geriatric or extended care in a 12-month period; copays begin on day 22.
+  tags:
+  - numeric
+  - single-doc
+- id: va36
+  question: Which services never require a copay regardless of priority group?
+  expected_docs:
+  - va-gov-health-care-copay-rates
+  expected_answer: 'Examples: readjustment counseling, military sexual trauma care, claim exams (C&P), care for a VA-rated service-connected disability, lab tests, EKGs, VA research care, and smoking-cessation or weight-loss programs.'
+  tags:
+  - single-doc
+- id: va37
+  question: What ways can I pay my VA copay bill?
+  expected_docs:
+  - va-gov-health-care-pay-copay-bill
+  expected_answer: Online at Pay.gov, by phone, by mail (check or money order payable to VA to PO Box 3978, Portland, OR 97208-3978), or in person at the VA facility's agent cashier's office.
+  tags:
+  - single-doc
+- id: va38
+  question: What happens if my copay bill is 120 days overdue?
+  expected_docs:
+  - va-gov-health-care-pay-copay-bill
+  expected_answer: By law VA must transfer the debt to the U.S. Treasury, which may add fees and interest, offset federal or state payments like tax refunds, refer to a private collection agency, or garnish wages. VA can no longer help manage the debt.
+  tags:
+  - numeric
+  - single-doc
+- id: va39
+  question: Will VA stop my treatment if I can't pay my copays?
+  expected_docs:
+  - va-gov-health-care-pay-copay-bill
+  expected_answer: No. VA won't withhold treatment or medication, but by law it must collect copay debts.
+  tags:
+  - single-doc
+- id: va40
+  question: When does interest start on an unpaid copay bill?
+  expected_docs:
+  - va-gov-health-care-pay-copay-bill
+  expected_answer: After 30 days VA adds interest and a monthly fee; after 90 days it may offset benefit payments and notify credit agencies.
+  tags:
+  - numeric
+  - single-doc
+- id: va41
+  question: What help is available if I can't afford my copays?
+  expected_docs:
+  - va-gov-health-care-pay-copay-bill
+  expected_answer: You can request help such as a repayment plan, debt relief or copay exemption, or file a dispute if you disagree with the charges. Call 866-400-1238.
+  tags:
+  - single-doc
+- id: va42
+  question: Who qualifies for VA travel pay reimbursement?
+  expected_docs:
+  - va-gov-health-care-file-travel-pay-reimbursement
+  expected_answer: Veterans traveling for VA care or VA-approved community care who have a 30%+ disability rating, are traveling for a service-connected condition, receive a VA pension, have income below the pension rate, can't afford travel, or are traveling for a C&P exam, service dog or transplant care.
+  tags:
+  - single-doc
+- id: va43
+  question: How long do I have to file a travel reimbursement claim?
+  expected_docs:
+  - va-gov-health-care-file-travel-pay-reimbursement
+  expected_answer: Plan to file within 30 days of the appointment; claims filed later are usually denied, and each appointment needs its own claim.
+  tags:
+  - numeric
+  - single-doc
+- id: va44
+  question: Which travel expenses need preapproval and which don't?
+  expected_docs:
+  - va-gov-health-care-file-travel-pay-reimbursement
+  expected_answer: Regular transportation (bus, taxi, train, plane, ambulance) and meals and lodging need preapproval. Mileage, parking and tolls don't.
+  tags:
+  - single-doc
+- id: va45
+  question: Can I file travel pay when I check in for my appointment?
+  expected_docs:
+  - va-gov-health-care-file-travel-pay-reimbursement
+  expected_answer: Yes, if your facility offers smartphone check-in and you traveled in your own vehicle from your home address and claim only mileage.
+  tags:
+  - single-doc
+- id: va46
+  question: What form do I use for a paper travel claim?
+  expected_docs:
+  - va-gov-health-care-file-travel-pay-reimbursement
+  expected_answer: Veteran/Beneficiary Claim for Reimbursement of Travel Expenses (VA Form 10-3542), mailed or brought with receipts to the facility where you got care.
+  tags:
+  - single-doc
+- id: va47
+  question: Can I get travel pay if I rode a free transportation service like DAV?
+  expected_docs:
+  - va-gov-health-care-file-travel-pay-reimbursement
+  expected_answer: No. There's no expense to reimburse when you use a free service such as DAV or the VA Veterans Transportation Program.
+  tags:
+  - single-doc
+- id: va48
+  question: How is travel reimbursement paid?
+  expected_docs:
+  - va-gov-health-care-file-travel-pay-reimbursement
+  expected_answer: Through electronic funds transfer (direct deposit); you must set up direct deposit for VA travel pay even if you already have it for other VA benefits.
+  tags:
+  - single-doc
+- id: va49
+  question: How do I get a Veteran Health Identification Card?
+  expected_docs:
+  - va-gov-health-care-get-health-id-card
+  expected_answer: Once enrolled and after your welcome call, request it in person at a VA medical center through the enrollment coordinator or online through AccessVA. Request only once to avoid delays.
+  tags:
+  - single-doc
+- id: va50
+  question: What are the photo requirements for an online VHIC application?
+  expected_docs:
+  - va-gov-health-care-get-health-id-card
+  expected_answer: Digital color photo taken in the last 6 months, light background, full front face view without glasses or hat (unless religious or medical), centered, neutral expression, square crop from the shoulders up, in .jpeg, .png, .bmp or .gif.
+  tags:
+  - single-doc
+- id: va51
+  question: How long does a VHIC take to arrive?
+  expected_docs:
+  - va-gov-health-care-get-health-id-card
+  expected_answer: 7 to 14 days in the U.S. and within 30 business days outside the U.S.
+  tags:
+  - numeric
+  - single-doc
+- id: va52
+  question: Can I use my VHIC as an insurance card at a community doctor?
+  expected_docs:
+  - va-gov-health-care-get-health-id-card
+  expected_answer: No. It is not a credit or insurance card and doesn't pay copays or authorize care at non-VA medical centers.
+  tags:
+  - single-doc
+- id: va53
+  question: What care does the Foreign Medical Program cover?
+  expected_docs:
+  - va-gov-health-care-foreign-medical-program
+  expected_answer: Medically necessary care abroad for a VA-rated service-connected disability, a condition associated with and aggravating a service-connected disability, or care as part of the VR&E program.
+  tags:
+  - single-doc
+- id: va54
+  question: How do I get my FMP benefits letter?
+  expected_docs:
+  - va-gov-health-care-foreign-medical-program
+  expected_answer: Sign in to VA.gov, select Letters from the My VA menu, then go to Benefit letters and documents to review, download or print it.
+  tags:
+  - single-doc
+- id: va55
+  question: Who can enroll in the VA Dental Insurance Program?
+  expected_docs:
+  - va-gov-health-care-about-va-health-benefits-dental-care-dental-insurance
+  expected_answer: Veterans enrolled in VA health care, and spouses or dependent children of Veterans enrolled in CHAMPVA.
+  tags:
+  - single-doc
+- id: va56
+  question: Which companies offer VADIP plans and when does coverage start?
+  expected_docs:
+  - va-gov-health-care-about-va-health-benefits-dental-care-dental-insurance
+  expected_answer: Delta Dental and MetLife. Coverage starts the first day of the month after VA accepts the application and 1-month premium prepayment.
+  tags:
+  - single-doc
+- id: va57
+  question: I was in the VADIP pilot. Do I need to enroll again?
+  expected_docs:
+  - va-gov-health-care-about-va-health-benefits-dental-care-dental-insurance
+  expected_answer: Yes. The pilot ran 2013 to 2017, so you must enroll again, and plan options and fees may have changed.
+  tags:
+  - single-doc
+- id: va58
+  question: Do I have to enroll in Medicare if I'm using VA health care?
+  expected_docs:
+  - va-gov-health-care-about-va-health-benefits
+  expected_answer: 'VA encourages enrolling as soon as eligible: Medicare covers non-VA providers, and delaying Part B causes permanent premium penalties. Part D has no penalty if you enroll when first eligible or within 63 days after losing VA or other creditable drug coverage.'
+  tags:
+  - single-doc
+- id: va59
+  question: How can I refill my VA prescriptions?
+  expected_docs:
+  - va-gov-health-care-about-va-health-benefits
+  - va-gov-health-care-manage-prescriptions-medications
+  expected_answer: 'Online through My HealtheVet or the VA: Health and Benefits mobile app, by phone using your facility''s automated refill line, or by mail with the request form that comes with your prescription.'
+  tags:
+  - multi-doc
+- id: va60
+  question: How do I reach the Veterans Crisis Line?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-mental-health
+  expected_answer: Call 988 and select 1, start a confidential chat, text 838255, or for TTY call 711 then 988. It's free and available 24/7.
+  tags:
+  - single-doc
+- id: va61
+  question: Do I have to be enrolled in VA health care to use Vet Centers?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-mental-health
+  expected_answer: No. Eligible service members, Veterans and families can get free individual and group counseling at Vet Centers without VA enrollment or disability compensation.
+  tags:
+  - single-doc
+- id: va62
+  question: What counseling services do Vet Centers offer?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-mental-health
+  expected_answer: Individual and group counseling, couples and family counseling, MST counseling, readjustment counseling, bereavement counseling, substance use assessment and referral, and help applying for VA benefits.
+  tags:
+  - single-doc
+- id: va63
+  question: What is the BeThere peer support program?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-mental-health
+  expected_answer: A peer program with Military OneSource for service members, families and transitioning Veterans up to 365 days after separation; peer coaches can be reached at 800-342-9647, 24/7.
+  tags:
+  - single-doc
+- id: va64
+  question: What same-day mental health services does VA offer?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-mental-health
+  expected_answer: Face-to-face visits including walk-ins, telehealth or video appointments, nurse triage by phone, Secure Messaging, scheduling a future appointment, and getting a prescription filled.
+  tags:
+  - single-doc
+- id: va65
+  question: I'm a caregiver of a Veteran with mental health problems. Who can I call for help?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-mental-health
+  - va-gov-health-care-family-caregiver-benefits
+  expected_answer: Call the Caregiver Support Line at 855-260-3274 or contact a caregiver support coordinator; Coaching into Care at 888-823-7458 offers a licensed psychologist or social worker.
+  tags:
+  - multi-doc
+- id: va66
+  question: What illnesses are linked to Agent Orange?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-chemical-hazardous-materials-exposure
+  expected_answer: Certain cancers such as prostate cancer and non-Hodgkin's lymphoma, and illnesses like type 2 diabetes.
+  tags:
+  - single-doc
+- id: va67
+  question: Which infectious diseases are tied to Southwest Asia and Afghanistan service?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-chemical-hazardous-materials-exposure
+  expected_answer: 'Nine: malaria, brucellosis, Campylobacter jejuni, Coxiella burnetii (Q fever), Mycobacterium tuberculosis, nontyphoid Salmonella, shigella, visceral leishmaniasis and West Nile virus.'
+  tags:
+  - numeric
+  - single-doc
+- id: va68
+  question: What should I do if I was bitten by an animal in Iraq or Afghanistan?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions-chemical-hazardous-materials-exposure
+  expected_answer: If you served in OEF, OIF or OND and were bitten by or exposed to saliva of a warm-blooded animal, get examined by a health care provider right away because of rabies risk.
+  tags:
+  - paraphrase
+  - single-doc
+- id: va69
+  question: Is there someone who helps me coordinate my specific health needs at VA?
+  expected_docs:
+  - va-gov-health-care-health-needs-conditions
+  expected_answer: Yes. Every VA health care system has a Veteran Care Coordinator (VCC).
+  tags:
+  - single-doc
+- id: va70
+  question: What is CHAMPVA?
+  expected_docs:
+  - va-gov-health-care-family-caregiver-benefits
+  expected_answer: The Civilian Health and Medical Program of the VA, health care for spouses, dependents and survivors of Veterans who meet certain service-connected disability requirements.
+  tags:
+  - single-doc
+- id: va71
+  question: What benefits can a Veteran's family caregiver receive?
+  expected_docs:
+  - va-gov-health-care-family-caregiver-benefits
+  expected_answer: A financial stipend, access to health insurance, mental health counseling, caregiver training and respite care.
+  tags:
+  - single-doc
+- id: va72
+  question: What can I do in My HealtheVet on VA.gov?
+  expected_docs:
+  - va-gov-health-care-manage-health
+  expected_answer: Refill prescriptions, schedule and manage some appointments, send secure messages to your care team, review, download and print medical records including lab results, and order some medical supplies.
+  tags:
+  - single-doc
+- id: va73
+  question: Can family members use My HealtheVet?
+  expected_docs:
+  - va-gov-health-care-manage-health
+  - va-gov-health-care-review-medical-records
+  expected_answer: CHAMPVA-enrolled spouses, dependents and survivors can manage some needs such as Meds by Mail prescriptions and review some health information.
+  tags:
+  - multi-doc
+- id: va74
+  question: Who can schedule appointments online?
+  expected_docs:
+  - va-gov-health-care-manage-appointments
+  expected_answer: Anyone registered as a patient at a VA health facility; the appointments available online depend on the facility and type of service.
+  tags:
+  - single-doc
+- id: va75
+  question: What do I need to refill prescriptions online?
+  expected_docs:
+  - va-gov-health-care-manage-prescriptions-medications
+  expected_answer: Be enrolled in VA health care or another VA health benefits program and have at least 1 prescription filled through a VA pharmacy.
+  tags:
+  - single-doc
+- id: va76
+  question: What parts of my medical records can I see online?
+  expected_docs:
+  - va-gov-health-care-review-medical-records
+  expected_answer: Lab and test results, vaccine and allergy records, and care summaries and notes. You can review, print and download them.
+  tags:
+  - single-doc
+- id: va77
+  question: What can I ask my care team in a secure message?
+  expected_docs:
+  - va-gov-health-care-send-receive-messages
+  expected_answer: Non-urgent health questions, condition updates, requests for referrals, test results and prescription renewals, and routine administrative questions.
+  tags:
+  - single-doc
+- id: va78
+  question: Who can use secure messaging?
+  expected_docs:
+  - va-gov-health-care-send-receive-messages
+  expected_answer: Veterans enrolled in VA health care, registered as a patient at a VA facility, whose provider has agreed to use secure messaging.
+  tags:
+  - single-doc
+- id: va79
+  question: What free medical supplies can I order from VA?
+  expected_docs:
+  - va-gov-health-care-order-medical-supplies
+  expected_answer: Hearing aid batteries and accessories, CPAP supplies, and prosthetic socks, if enrolled, registered at a VA medical center and prescribed the supplies or device.
+  tags:
+  - single-doc
+- id: va80
+  question: How do I order hearing aid batteries by phone?
+  expected_docs:
+  - va-gov-health-care-order-medical-supplies
+  expected_answer: Call the VA Denver Logistics Center (Mon-Fri 8:15 a.m. to 7:30 p.m. ET) and select 1 for the Automated Battery Reorder System.
+  tags:
+  - single-doc
+- id: va81
+  question: When should I reorder supplies and how long do they take to arrive?
+  expected_docs:
+  - va-gov-health-care-order-medical-supplies
+  expected_answer: Reorder 30 days before you need more; supplies arrive in 7 to 10 days, longer if out of stock.
+  tags:
+  - numeric
+  - single-doc
+- id: va82
+  question: What wellness programs does VA offer for quitting tobacco or managing weight?
+  expected_docs:
+  - va-gov-health-care-wellness-programs
+  expected_answer: Tobacco use treatment with quitline counselors, and a weight management health promotion program with exercise and dietary programs; also dietitians and Healthy Teaching Kitchens.
+  tags:
+  - single-doc

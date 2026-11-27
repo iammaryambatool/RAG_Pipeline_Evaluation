@@ -1,0 +1,33 @@
+# Small paid comparison: plain vector search vs agentic retrieval, with the Claude judge.
+# Build tests for a subset first, e.g.:
+#   $env:GOLDEN_IDS="va02,va10,va15"; npm run pf:pilot
+description: Retriever pilot - vector vs agentic (with LLM judge)
+
+prompts:
+  - '{{query}}'
+
+providers:
+  - id: file://provider.py
+    label: vector-top5
+    config: { mode: retrieve, retrieval_mode: vector, top_k: 5 }
+  - id: file://provider.py
+    label: agentic-top5
+    config: { mode: retrieve, retrieval_mode: agentic, top_k: 5 }
+
+defaultTest:
+  options:
+    provider: file://grader.py
+  assert:
+    - type: python
+      value: file://asserts/retrieval_metrics.py
+    - type: context-relevance
+      threshold: 0.3
+      contextTransform: 'context.metadata.context'
+    - type: context-recall
+      value: '{{expected_answer}}'
+      threshold: 0.7
+      contextTransform: 'context.metadata.context'
+
+tests: file://tests.generated.yaml
+
+outputPath: promptfoo/output/retriever-pilot-results.json

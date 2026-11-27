@@ -1,0 +1,36 @@
+# Full pipeline (all three agents): answer quality + what was retrieved.
+#   npm run pf:rag     then     npm run pf:view
+description: Full RAG pipeline
+
+prompts:
+  - '{{query}}'
+
+providers:
+  - id: file://provider.py
+    label: agentic-top3
+    config: { mode: ask, retrieval_mode: agentic, top_k: 3 }
+  - id: file://provider.py
+    label: agentic-top5
+    config: { mode: ask, retrieval_mode: agentic, top_k: 5 }
+
+defaultTest:
+  options:
+    provider: file://grader.py
+  assert:
+    - type: python
+      value: file://asserts/retrieval_metrics.py
+    # Is every claim in the answer supported by the retrieved chunks?
+    - type: context-faithfulness
+      threshold: 0.8
+      contextTransform: 'context.metadata.context'
+    # Does the answer agree with the reference answer?
+    - type: factuality
+      value: '{{expected_answer}}'
+    - type: llm-rubric
+      value: >-
+        The answer responds to the question, uses only information from documentation,
+        cites sources in [doc_id] form, and does not invent details.
+
+tests: file://tests.generated.yaml
+
+outputPath: promptfoo/output/rag-results.json   # relative to the folder promptfoo is run from (project root)
