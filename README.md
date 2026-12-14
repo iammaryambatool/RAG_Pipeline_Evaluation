@@ -193,7 +193,7 @@ tests/*.py          retriever-metric, judge and live tests
 promptfoo/      provider, grader, assertions, comparison configs
 scripts/        fetch_urls.py, build_promptfoo_tests.py, make_test_report.py
 data/docs/      markdown knowledge base      data/golden/  golden dataset
-docs/           architecture.md, TEST_REPORT.md, portfolio material
+docs/           architecture.md, TEST_REPORT.md, images/
 ```
 
 ## Future improvements
