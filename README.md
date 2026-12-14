@@ -3,7 +3,7 @@
 [![tests](https://github.com/iammaryambatool/RAG_Pipeline_Evaluation/actions/workflows/ci.yml/badge.svg)](https://github.com/iammaryambatool/RAG_Pipeline_Evaluation/actions/workflows/ci.yml)
 
 A multi-agent retrieval-augmented-generation (RAG) pipeline **plus the automated test harness around it**.
-It answers questions about 22 public VA.gov health-care pages, and, more importantly, it can *prove* how well the retriever works: 88 golden questions, five deterministic ranking metrics, an LLM-as-judge layer, and side-by-side comparison of retriever configurations.
+It answers questions about 22 public VA.gov health-care pages, and, more importantly, it can _prove_ how well the retriever works: 88 golden questions, five deterministic ranking metrics, an LLM-as-judge layer, and side-by-side comparison of retriever configurations.
 
 ![Overview](docs/images/overview.svg)
 
@@ -16,11 +16,11 @@ This project shows the QA side of that problem: a repeatable, mostly free, regre
 
 ## What it does
 
-- **Three-agent pipeline** (`rag/`): a *query agent* rewrites the question, a *retriever agent* runs vector search and (optionally) has Claude grade and re-rank the candidates, an *answer agent* answers only from the retrieved chunks and cites `[doc_id]`.
+- **Three-agent pipeline** (`rag/`): a _query agent_ rewrites the question, a _retriever agent_ runs vector search and (optionally) has Claude grade and re-rank the candidates, an _answer agent_ answers only from the retrieved chunks and cites `[doc_id]`.
 - **Two retrieval modes**: `vector` (deterministic, free, no LLM) and `agentic` (query rewrite + Claude re-rank).
 - **Deterministic retriever tests**: Hit@k, Recall@k, Precision@k, MRR and nDCG@k against a golden set, with configurable pass thresholds.
 - **LLM-as-judge tests** (DeepEval, Claude as judge): contextual precision / recall / relevancy, faithfulness, answer relevancy.
-- **Unanswerable-question checks**: 6 golden questions whose answers are *not* in the corpus; the system must say so instead of inventing an answer.
+- **Unanswerable-question checks**: 6 golden questions whose answers are _not_ in the corpus; the system must say so instead of inventing an answer.
 - **Offline unit + integration suites** (76 tests, no API key, no network) covering chunking, metrics, config and input validation, caching, and failure/recovery paths with a scripted LLM.
 - **Config comparison** with promptfoo: questions × retriever setups in one grid.
 - **Observability**: every agent step is a Langfuse span; evaluation scores are attached to traces. Tracing switches itself off when no keys are set.
@@ -41,15 +41,15 @@ More diagrams (request sequence, failure handling, evaluation data flow, index b
 
 ## Tech stack
 
-| Concern | Tool |
-|---|---|
-| Language | Python 3.11 |
-| LLM (agents + judge) | Anthropic Claude via the official SDK (model IDs configurable in `.env`) |
-| Embeddings | all-MiniLM-L6-v2 (ONNX, bundled with `chromadb`), run locally, no embedding API key |
-| Vector search | exact cosine similarity in NumPy, cached on disk |
-| Tracing | Langfuse |
-| Tests | pytest, DeepEval, promptfoo |
-| CI | GitHub Actions (offline suites) |
+| Concern              | Tool                                                                                |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| Language             | Python 3.11                                                                         |
+| LLM (agents + judge) | Anthropic Claude via the official SDK (model IDs configurable in `.env`)            |
+| Embeddings           | all-MiniLM-L6-v2 (ONNX, bundled with `chromadb`), run locally, no embedding API key |
+| Vector search        | exact cosine similarity in NumPy, cached on disk                                    |
+| Tracing              | Langfuse                                                                            |
+| Tests                | pytest, DeepEval, promptfoo                                                         |
+| CI                   | GitHub Actions (offline suites)                                                     |
 
 ## How it works
 
@@ -72,20 +72,20 @@ npm install                        # optional, installs promptfoo
 cp .env.example .env               # Windows: copy .env.example .env
 ```
 
-> `requirements.txt` pins `onnxruntime==1.20.1` and `chromadb==0.6.3` because newer versions crashed on the Windows 11 build this was developed on (see *Known limitations*).
+> `requirements.txt` pins `onnxruntime==1.20.1` and `chromadb==0.6.3` because newer versions crashed on the Windows 11 build this was developed on (see _Known limitations_).
 
 ### Configuration (`.env`)
 
-| Variable | Needed for | Default / note |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | agentic mode, answers, judge tests | not needed for the offline suites or vector-mode retriever tests |
-| `AGENT_MODEL`, `JUDGE_MODEL` | model selection | `claude-opus-5-5` |
-| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL` | tracing | optional; tracing is off if keys are absent |
-| `RAG_DISABLE_TRACING=1` | force tracing off | used by CI and the report script |
-| `RETRIEVAL_MODE` | `vector` or `agentic` | `agentic` |
-| `TOP_K`, `CHUNK_SIZE`, `CHUNK_OVERLAP` | retrieval | 5, 800, 100 (validated at startup; bad values raise `ConfigError`) |
-| `MIN_HIT_RATE`, `MIN_RECALL`, `MIN_PRECISION`, `MIN_MRR`, `MIN_NDCG` | retriever test thresholds | 0.9, 0.8, 0.3, 0.7, 0.7 |
-| `JUDGE_THRESHOLD` | DeepEval pass mark | 0.7 |
+| Variable                                                             | Needed for                         | Default / note                                                     |
+| -------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------ |
+| `ANTHROPIC_API_KEY`                                                  | agentic mode, answers, judge tests | not needed for the offline suites or vector-mode retriever tests   |
+| `AGENT_MODEL`, `JUDGE_MODEL`                                         | model selection                    | `claude-opus-5-5`                                                  |
+| `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL`    | tracing                            | optional; tracing is off if keys are absent                        |
+| `RAG_DISABLE_TRACING=1`                                              | force tracing off                  | used by CI and the report script                                   |
+| `RETRIEVAL_MODE`                                                     | `vector` or `agentic`              | `agentic`                                                          |
+| `TOP_K`, `CHUNK_SIZE`, `CHUNK_OVERLAP`                               | retrieval                          | 5, 800, 100 (validated at startup; bad values raise `ConfigError`) |
+| `MIN_HIT_RATE`, `MIN_RECALL`, `MIN_PRECISION`, `MIN_MRR`, `MIN_NDCG` | retriever test thresholds          | 0.9, 0.8, 0.3, 0.7, 0.7                                            |
+| `JUDGE_THRESHOLD`                                                    | DeepEval pass mark                 | 0.7                                                                |
 
 `.env` is git-ignored. `.env.example` contains placeholders only.
 
@@ -109,15 +109,15 @@ The expected document (`copay-rates`) is ranked first. The golden entry for this
 
 ## Running the tests
 
-| Command | What it checks | Cost |
-|---|---|---|
-| `python -m pytest tests/unit tests/integration` | 76 offline tests: metrics, chunking, config/input validation, index cache, pipeline failure and recovery, LLM wrapper | free, ~2 s, no key |
-| `RETRIEVAL_MODE=vector python -m pytest tests/test_retriever_metrics.py` | vector retrieval vs the 82 answerable golden questions | free, needs the one-time embedding-model download |
-| `python -m pytest tests/test_retriever_metrics.py` | same, with the agentic retriever | ~2 Claude calls per question |
-| `python -m pytest -m live tests/test_unanswerable_live.py` | system declines the 6 unanswerable questions | ~3 calls per question |
-| `python -m pytest -m judge` | DeepEval LLM-as-judge on full answers | ~10+ calls per question |
-| `npm run pf:free` then `npm run pf:view` | promptfoo grid: 3 vector setups, metrics only | free |
-| `npm run pf:retriever` / `pf:rag` | promptfoo with LLM judge | paid |
+| Command                                                                  | What it checks                                                                                                        | Cost                                              |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| `python -m pytest tests/unit tests/integration`                          | 76 offline tests: metrics, chunking, config/input validation, index cache, pipeline failure and recovery, LLM wrapper | free, ~2 s, no key                                |
+| `RETRIEVAL_MODE=vector python -m pytest tests/test_retriever_metrics.py` | vector retrieval vs the 82 answerable golden questions                                                                | free, needs the one-time embedding-model download |
+| `python -m pytest tests/test_retriever_metrics.py`                       | same, with the agentic retriever                                                                                      | ~2 Claude calls per question                      |
+| `python -m pytest -m live tests/test_unanswerable_live.py`               | system declines the 6 unanswerable questions                                                                          | ~3 calls per question                             |
+| `python -m pytest -m judge`                                              | DeepEval LLM-as-judge on full answers                                                                                 | ~10+ calls per question                           |
+| `npm run pf:free` then `npm run pf:view`                                 | promptfoo grid: 3 vector setups, metrics only                                                                         | free                                              |
+| `npm run pf:retriever` / `pf:rag`                                        | promptfoo with LLM judge                                                                                              | paid                                              |
 
 PowerShell: set variables with `$env:RETRIEVAL_MODE="vector"` before the command.
 Regenerate the report with `python scripts/make_test_report.py` (runs only the free suites).
@@ -125,21 +125,26 @@ Regenerate the report with `python scripts/make_test_report.py` (runs only the f
 ### Test results
 
 Latest generated report: **[docs/TEST_REPORT.md](docs/TEST_REPORT.md)** (scenario, expected, actual, pass/fail for every test that ran).
+![Offline tests: 76 passed](docs/images/tests-offline.png)
+![Retriever metrics, vector mode](docs/images/retriever-vector.png)
+![promptfoo comparison grid](docs/images/promptfoo-grid.png)
+![CI passing on GitHub Actions](docs/images/ci-green.png)
+![Langfuse: traced agent steps for a retrieval request](docs/images/langfuse-trace.png)
 
 Run on 2026-12-14, Python 3.11, Windows:
 
-| Suite | Result |
-|---|---|
-| Offline unit + integration | 76 passed |
+| Suite                                                                            | Result                                                              |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Offline unit + integration                                                       | 76 passed                                                           |
 | Retriever, **vector mode**, 82 answerable questions, `top_k=5`, `chunk_size=800` | 81/82 questions find an expected document; aggregate thresholds met |
 
 | Metric (vector mode, all 82 questions) | Score | Minimum |
-|---|---|---|
-| Hit@5 | 0.988 | 0.9 |
-| Recall@5 | 0.970 | 0.8 |
-| Precision@5 | 0.700 | 0.3 |
-| MRR | 0.932 | 0.7 |
-| nDCG@5 | 0.935 | 0.7 |
+| -------------------------------------- | ----- | ------- |
+| Hit@5                                  | 0.988 | 0.9     |
+| Recall@5                               | 0.970 | 0.8     |
+| Precision@5                            | 0.700 | 0.3     |
+| MRR                                    | 0.932 | 0.7     |
+| nDCG@5                                 | 0.935 | 0.7     |
 
 **The one failing question is kept on purpose.** `va15` ("Which form do I use if I need extended care like adult day healthcare or respite care?") retrieves `copay-rates` and `caregiver-benefits` chunks, not `how-to-apply`, which contains the form. It is a concrete example of the vocabulary-mismatch problem that the agentic query rewrite and re-rank are meant to address.
 
@@ -149,13 +154,13 @@ Run on 2026-12-14, Python 3.11, Windows:
 
 Computed on document IDs in rank order, each document counted once (`evals/metrics.py`).
 
-| Metric | Question it answers |
-|---|---|
-| Hit@k | Was at least one correct document in the top k? |
-| Recall@k | What share of the correct documents was found? |
-| Precision@k | What share of the returned documents was correct? |
-| MRR | How high was the first correct document (1 / rank)? |
-| nDCG@k | How good is the whole ranking? |
+| Metric      | Question it answers                                 |
+| ----------- | --------------------------------------------------- |
+| Hit@k       | Was at least one correct document in the top k?     |
+| Recall@k    | What share of the correct documents was found?      |
+| Precision@k | What share of the returned documents was correct?   |
+| MRR         | How high was the first correct document (1 / rank)? |
+| nDCG@k      | How good is the whole ranking?                      |
 
 ## Error handling
 
