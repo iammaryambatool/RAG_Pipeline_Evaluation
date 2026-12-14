@@ -8,7 +8,9 @@ from langfuse import Langfuse, get_client, observe, propagate_attributes  # noqa
 
 from . import config  # noqa: F401  (loads .env before Langfuse reads env vars)
 
-TRACING_ENABLED = bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
+# RAG_DISABLE_TRACING=1 forces tracing off (used by the offline unit/integration tests and CI).
+TRACING_ENABLED = (bool(os.getenv("LANGFUSE_PUBLIC_KEY") and os.getenv("LANGFUSE_SECRET_KEY"))
+                   and os.getenv("RAG_DISABLE_TRACING", "").lower() not in ("1", "true", "yes"))
 
 # Initialise the singleton client once; get_client() returns it everywhere else.
 _client = Langfuse(tracing_enabled=TRACING_ENABLED)

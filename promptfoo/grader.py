@@ -19,8 +19,8 @@ def _split(prompt: str) -> tuple[str, str]:
         messages = json.loads(prompt)
     except (json.JSONDecodeError, TypeError):
         return DEFAULT_SYSTEM, prompt
-    if not isinstance(messages, list):
-        return DEFAULT_SYSTEM, prompt
+    if not isinstance(messages, list) or not all(isinstance(m, dict) for m in messages):
+        return DEFAULT_SYSTEM, prompt  # plain text that merely happens to parse as JSON
     system = "\n\n".join(m.get("content", "") for m in messages if m.get("role") == "system") or DEFAULT_SYSTEM
     user = "\n\n".join(m.get("content", "") for m in messages if m.get("role") != "system")
     return system, user

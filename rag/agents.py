@@ -10,6 +10,7 @@ every step received and returned.
 """
 from __future__ import annotations
 
+import logging
 from dataclasses import asdict, dataclass
 
 from pydantic import BaseModel, Field
@@ -18,6 +19,8 @@ from . import llm
 from .config import Settings
 from .store import vector_search
 from .tracing import langfuse, observe
+
+log = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------- 1. Query agent
@@ -39,8 +42,12 @@ class QueryAgent:
     def run(self, question: str) -> list[str]:
         if self.settings.retrieval_mode == "vector":
             return [question]
-        plan = llm.structured(model=self.settings.agent_model, system=QUERY_SYSTEM, user=question,
-                              schema=SearchPlan, effort="low")
+        try:
+            plan = llm.structured(model=self.settings.agent_model, system=QUERY_SYSTEM, user=question,
+                                  schema=SearchPlan, effort="low")
+        except Exception as exc:  # degrade to plain search on the original question instead of failing the request
+            log.warning("query rewrite failed (%s: %s); using the original question", type(exc).__name__, exc)
+            return [question]
         queries = [q.strip() for q in plan.search_queries if q.strip()][:3]
         # Always keep the original wording too: rewrites can drop exact terms.
         return [question] + [q for q in queries if q.lower() != question.lower()]
@@ -96,13 +103,22 @@ class RetrieverAgent:
         return hits
 
     @observe(name="rerank", as_type="evaluator")
-    def _rerank(self, question: str, hits: list[dict]) -> list[tuple[dict, int]]:
+    def _rerank(self, question: str, hits: list[dict]) -> list[tuple[dict, int]] | None:
+        """Grade candidates with Claude. Returns None when grading is unavailable (caller falls back)."""
         listing = "\n\n".join(f"<candidate n=\"{i}\" doc=\"{h['doc_id']}\">\n{h['text']}\n</candidate>"
                               for i, h in enumerate(hits))
-        grades = llm.structured(model=self.settings.agent_model, system=RERANK_SYSTEM,
-                                user=f"Question: {question}\n\nCandidates:\n{listing}", schema=Grades, effort="low")
-        score = {g.candidate: max(0, min(3, g.relevance)) for g in grades.grades}
-        ranked = [(h, score.get(i, 0)) for i, h in enumerate(hits)]
+        try:
+            grades = llm.structured(model=self.settings.agent_model, system=RERANK_SYSTEM,
+                                    user=f"Question: {question}\n\nCandidates:\n{listing}", schema=Grades, effort="low")
+        except Exception as exc:  # keep vector order rather than failing the whole request
+            log.warning("re-rank failed (%s: %s); falling back to vector order", type(exc).__name__, exc)
+            return None
+        score = {g.candidate: max(0, min(3, g.relevance)) for g in grades.grades if 0 <= g.candidate < len(hits)}
+        if not score:
+            log.warning("re-rank returned no usable grades; falling back to vector order")
+            return None
+        # Candidates the grader skipped are kept at relevance 1 ("same topic") rather than silently dropped.
+        ranked = [(h, score.get(i, 1)) for i, h in enumerate(hits)]
         # Sort by relevance grade, then by vector similarity as the tie-breaker.
         ranked.sort(key=lambda pair: (pair[1], pair[0]["similarity"]), reverse=True)
         return ranked
@@ -112,8 +128,11 @@ class RetrieverAgent:
         hits = self._search(queries)
         if self.settings.retrieval_mode == "agentic" and hits:
             ranked = self._rerank(question, hits)
-            # Drop chunks the grader marked unrelated, but never return nothing.
-            kept = [p for p in ranked if p[1] > 0] or ranked[:1]
+            if ranked is None:
+                kept = [(h, None) for h in hits]
+            else:
+                # Drop chunks the grader marked unrelated, but never return nothing.
+                kept = [p for p in ranked if p[1] > 0] or ranked[:1]
         else:
             kept = [(h, None) for h in hits]
         kept = kept[: self.settings.top_k]

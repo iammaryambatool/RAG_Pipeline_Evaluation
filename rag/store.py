@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import CHROMA_DIR, DOCS_DIR, Settings
+from .config import CACHE_DIR, DOCS_DIR, Settings
 
 # Only Chroma's embedding model is used (not its database); keep its telemetry off and quiet.
 os.environ.setdefault("ANONYMIZED_TELEMETRY", "False")
@@ -85,7 +85,8 @@ def chunk_document(doc_id: str, markdown: str, size: int, overlap: int) -> list[
             for i, t in enumerate(pieces)]
 
 
-def load_chunks(settings: Settings, docs_dir: Path = DOCS_DIR) -> list[Chunk]:
+def load_chunks(settings: Settings, docs_dir: Path | None = None) -> list[Chunk]:
+    docs_dir = docs_dir or DOCS_DIR  # resolved at call time so tests can point it elsewhere
     chunks: list[Chunk] = []
     for path in sorted(docs_dir.glob("*.md")):
         text = path.read_text(encoding="utf-8")
@@ -94,7 +95,8 @@ def load_chunks(settings: Settings, docs_dir: Path = DOCS_DIR) -> list[Chunk]:
     return chunks
 
 
-def _corpus_fingerprint(docs_dir: Path = DOCS_DIR) -> str:
+def _corpus_fingerprint(docs_dir: Path | None = None) -> str:
+    docs_dir = docs_dir or DOCS_DIR
     h = hashlib.sha1()
     for path in sorted(docs_dir.glob("*.md")):
         h.update(path.name.encode())
@@ -140,12 +142,12 @@ _indexes: dict[str, VectorIndex] = {}
 
 
 def get_index(settings: Settings, rebuild: bool = False) -> VectorIndex:
-    """Index for these chunk settings, cached on disk in .chroma/ and rebuilt
+    """Index for these chunk settings, cached on disk in .cache/ and rebuilt
     automatically when the docs change (the file name carries a corpus fingerprint)."""
     name = f"docs_cs{settings.chunk_size}_ov{settings.chunk_overlap}_{_corpus_fingerprint()}"
     if name in _indexes and not rebuild:
         return _indexes[name]
-    path = CHROMA_DIR / f"{name}.npz"
+    path = CACHE_DIR / f"{name}.npz"
     if path.exists() and not rebuild:
         data = np.load(path, allow_pickle=False)
         meta = json.loads(str(data["chunks"]))
@@ -155,7 +157,7 @@ def get_index(settings: Settings, rebuild: bool = False) -> VectorIndex:
         if not chunks:
             raise RuntimeError(f"No markdown files found in {DOCS_DIR}")
         index = VectorIndex(chunks, embed([c.text for c in chunks]))
-        CHROMA_DIR.mkdir(exist_ok=True)
+        CACHE_DIR.mkdir(exist_ok=True)
         np.savez(path, vectors=index.vectors, chunks=np.array(json.dumps([asdict(c) for c in chunks])))
     _indexes[name] = index
     return index

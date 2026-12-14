@@ -10,9 +10,11 @@ import os
 
 import pytest
 
-from conftest import GOLDEN
+from conftest import ANSWERABLE
 from evals.metrics import aggregate, score_all
 from rag.tracing import score_trace
+
+pytestmark = pytest.mark.retriever
 
 THRESHOLDS = {
     "hit": float(os.getenv("MIN_HIT_RATE", "0.9")),
@@ -38,7 +40,7 @@ def _run(case, pipeline):
     return _results[case.id]
 
 
-@pytest.mark.parametrize("case", GOLDEN, ids=[c.id for c in GOLDEN])
+@pytest.mark.parametrize("case", ANSWERABLE, ids=[c.id for c in ANSWERABLE])
 def test_question_finds_a_relevant_doc(case, pipeline, report):
     row = _run(case, pipeline)
     report.setdefault("retriever_metrics", []).append(row)
@@ -49,7 +51,7 @@ def test_question_finds_a_relevant_doc(case, pipeline, report):
 
 
 def test_aggregate_thresholds(pipeline, report):
-    rows = [_run(case, pipeline) for case in GOLDEN]
+    rows = [_run(case, pipeline) for case in ANSWERABLE]
     summary = aggregate(rows)
     report["retriever_summary"] = {"settings": pipeline._settings_meta(), "scores": summary,
                                    "thresholds": THRESHOLDS}

@@ -14,6 +14,8 @@ from rag.tracing import flush  # noqa: E402
 from evals.golden import load_golden  # noqa: E402
 
 GOLDEN = load_golden()
+ANSWERABLE = [c for c in GOLDEN if c.expected_docs]      # retrieval metrics apply
+UNANSWERABLE = [c for c in GOLDEN if not c.expected_docs]  # answer must admit it has no answer
 
 
 def needs_api_key(settings) -> bool:

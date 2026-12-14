@@ -25,11 +25,11 @@ from deepeval.metrics import (
 )
 from deepeval.test_case import LLMTestCase
 
-from conftest import GOLDEN
+from conftest import ANSWERABLE
 from evals.judge import ClaudeJudge
 from rag.tracing import score_trace
 
-pytestmark = pytest.mark.judge
+pytestmark = [pytest.mark.judge, pytest.mark.live]
 
 THRESHOLD = float(os.getenv("JUDGE_THRESHOLD", "0.7"))
 
@@ -52,7 +52,7 @@ def _metrics(judge):
     ]
 
 
-@pytest.mark.parametrize("case", GOLDEN, ids=[c.id for c in GOLDEN])
+@pytest.mark.parametrize("case", ANSWERABLE, ids=[c.id for c in ANSWERABLE])
 def test_rag_quality(case, pipeline, judge, report):
     result = pipeline.ask(case.question, tags=["pytest", "deepeval"])
     test_case = LLMTestCase(

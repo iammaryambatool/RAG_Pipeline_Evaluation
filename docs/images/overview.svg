@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>RAG Eval Pipeline overview</title>
+  <rect width="960" height="420" fill="#f8fafc"/>
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#0f172a">RAG Eval Pipeline</text>
+  <text x="40" y="74" font-size="14" fill="#475569">A multi-agent RAG system and the automated QA harness that measures it</text>
+
+  <g font-size="14" text-anchor="middle">
+    <rect x="40" y="110" width="170" height="86" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="125" y="146" font-weight="600" fill="#0c4a6e">Query agent</text>
+    <text x="125" y="168" fill="#0c4a6e" font-size="12">rewrites the question</text>
+
+    <rect x="260" y="110" width="200" height="86" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="360" y="146" font-weight="600" fill="#0c4a6e">Retriever agent</text>
+    <text x="360" y="168" fill="#0c4a6e" font-size="12">vector search + Claude re-rank</text>
+
+    <rect x="510" y="110" width="190" height="86" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+    <text x="605" y="146" font-weight="600" fill="#0c4a6e">Answer agent</text>
+    <text x="605" y="168" fill="#0c4a6e" font-size="12">answers + cites [doc_id]</text>
+
+    <rect x="750" y="110" width="170" height="86" rx="10" fill="#fef3c7" stroke="#d97706"/>
+    <text x="835" y="146" font-weight="600" fill="#78350f">Golden set</text>
+    <text x="835" y="168" fill="#78350f" font-size="12">88 questions</text>
+  </g>
+  <g stroke="#475569" stroke-width="2" fill="none">
+    <path d="M210 153 H260"/><path d="M460 153 H510"/>
+  </g>
+  <g fill="#475569"><path d="M260 153 l-8 -5 v10z"/><path d="M510 153 l-8 -5 v10z"/></g>
+
+  <text x="40" y="250" font-size="14" font-weight="600" fill="#0f172a">Evaluation layers</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="40" y="266" width="270" height="110" rx="10" fill="#dcfce7" stroke="#16a34a"/>
+    <text x="175" y="296" font-weight="600" fill="#14532d">pytest (free, deterministic)</text>
+    <text x="175" y="320" fill="#14532d" font-size="12">Hit, Recall, Precision, MRR, nDCG</text>
+    <text x="175" y="342" fill="#14532d" font-size="12">76 offline unit + integration tests</text>
+    <text x="175" y="362" fill="#14532d" font-size="12">no API key needed</text>
+
+    <rect x="345" y="266" width="270" height="110" rx="10" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="480" y="296" font-weight="600" fill="#4c1d95">DeepEval (Claude as judge)</text>
+    <text x="480" y="320" fill="#4c1d95" font-size="12">faithfulness, context recall/precision,</text>
+    <text x="480" y="342" fill="#4c1d95" font-size="12">answer relevancy</text>
+    <text x="480" y="362" fill="#4c1d95" font-size="12">paid, opt-in</text>
+
+    <rect x="650" y="266" width="270" height="110" rx="10" fill="#fce7f3" stroke="#db2777"/>
+    <text x="785" y="296" font-weight="600" fill="#831843">promptfoo + Langfuse</text>
+    <text x="785" y="320" fill="#831843" font-size="12">questions x retriever setups grid</text>
+    <text x="785" y="342" fill="#831843" font-size="12">traces and scores per request</text>
+  </g>
+  <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" fill="none">
+    <path d="M360 196 V240 H175 V266"/><path d="M605 196 V240 H480 V266"/><path d="M835 196 V240 H785 V266"/>
+  </g>
+</svg>

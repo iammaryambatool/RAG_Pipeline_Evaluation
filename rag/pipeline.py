@@ -2,11 +2,28 @@
 which keeps the retriever step isolated and testable on its own."""
 from __future__ import annotations
 
+import logging
 from dataclasses import dataclass, field
 
 from .agents import AnswerAgent, QueryAgent, RetrievedChunk, RetrieverAgent
 from .config import Settings, get_settings
 from .tracing import langfuse, observe, propagate_attributes
+
+log = logging.getLogger(__name__)
+MAX_QUESTION_CHARS = 2000
+
+
+class InvalidQuestion(ValueError):
+    """The question is empty or too long."""
+
+
+def validate_question(question: str) -> str:
+    if not isinstance(question, str) or not question.strip():
+        raise InvalidQuestion("Question must be a non-empty string")
+    question = question.strip()
+    if len(question) > MAX_QUESTION_CHARS:
+        raise InvalidQuestion(f"Question is too long ({len(question)} chars, max {MAX_QUESTION_CHARS})")
+    return question
 
 
 @dataclass
@@ -62,12 +79,14 @@ class RAGPipeline:
 
     def retrieve(self, question: str, tags: list[str] | None = None, session_id: str | None = None) -> RAGResult:
         """Run only the query agent and retriever agent (for retriever tests)."""
+        question = validate_question(question)
         with propagate_attributes(trace_name="rag-retrieve", tags=tags or [], session_id=session_id,
                                   metadata=self._settings_meta()):
             return self._retrieve(question)
 
     def ask(self, question: str, tags: list[str] | None = None, session_id: str | None = None) -> RAGResult:
         """Run all three agents and return the answer plus what was retrieved."""
+        question = validate_question(question)
         with propagate_attributes(trace_name="rag-ask", tags=tags or [], session_id=session_id,
                                   metadata=self._settings_meta()):
             return self._ask(question)

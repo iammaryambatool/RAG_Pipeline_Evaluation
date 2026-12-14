@@ -1,9 +1,11 @@
 # Golden dataset built from the VA.gov Health care section (https://www.va.gov/health-care/ and its submenu pages).
 #   id              unique id
 #   question        what a user would ask
-#   expected_docs   doc_ids (markdown file names in data/docs without .md) that MUST be retrieved
+#   expected_docs   doc_ids (markdown file names in data/docs without .md) that MUST be retrieved.
+#                   Empty list = the answer is NOT in the corpus (retrieval metrics are skipped;
+#                   the answer agent is expected to say it could not find it).
 #   expected_answer reference answer taken from the page text, used by the LLM judge
-#   tags            single-doc | multi-doc | paraphrase | numeric
+#   tags            single-doc | multi-doc | paraphrase | numeric | unanswerable
 # Pages fetched 2026-11-27. VA.gov content (e.g. copay rates) changes, so re-fetch and re-check periodically.
 
 - id: va01
@@ -608,3 +610,39 @@
   expected_answer: Tobacco use treatment with quitline counselors, and a weight management health promotion program with exercise and dietary programs; also dietitians and Healthy Teaching Kitchens.
   tags:
   - single-doc
+- id: va83
+  question: What is the VA home loan funding fee for a first-time buyer?
+  expected_docs: []
+  expected_answer: The documentation does not contain this information.
+  tags:
+  - unanswerable
+- id: va84
+  question: Does VA health care pay for LASIK eye surgery?
+  expected_docs: []
+  expected_answer: The documentation does not contain this information.
+  tags:
+  - unanswerable
+- id: va85
+  question: Will VA cover cosmetic surgery such as a facelift?
+  expected_docs: []
+  expected_answer: The documentation does not contain this information.
+  tags:
+  - unanswerable
+- id: va86
+  question: Can I get veterinary care for my pet through VA?
+  expected_docs: []
+  expected_answer: The documentation does not contain this information.
+  tags:
+  - unanswerable
+- id: va87
+  question: What are the visiting hours at the Houston VA medical center?
+  expected_docs: []
+  expected_answer: The documentation does not contain this information.
+  tags:
+  - unanswerable
+- id: va88
+  question: What is the phone number of the VA clinic in Boise, Idaho?
+  expected_docs: []
+  expected_answer: The documentation does not contain this information.
+  tags:
+  - unanswerable

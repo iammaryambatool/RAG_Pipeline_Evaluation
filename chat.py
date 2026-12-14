@@ -7,10 +7,11 @@
 from __future__ import annotations
 
 import argparse
+import logging
 import uuid
 
 from rag.config import get_settings
-from rag.pipeline import RAGPipeline
+from rag.pipeline import InvalidQuestion, RAGPipeline
 from rag.tracing import TRACING_ENABLED, flush, langfuse
 
 
@@ -20,6 +21,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["vector", "agentic"])
     parser.add_argument("--show-chunks", action="store_true")
     args = parser.parse_args()
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
 
     settings = get_settings(top_k=args.top_k, retrieval_mode=args.mode)
     pipeline = RAGPipeline(settings)
@@ -34,7 +36,15 @@ def main() -> None:
                 break
             if not question:
                 continue
-            result = pipeline.ask(question, tags=["chat"], session_id=session)
+            try:
+                result = pipeline.ask(question, tags=["chat"], session_id=session)
+            except InvalidQuestion as exc:
+                print(f"  ! {exc}\n")
+                continue
+            except Exception as exc:  # keep the chat alive on API/network errors
+                logging.getLogger("chat").exception("request failed")
+                print(f"  ! request failed ({type(exc).__name__}): {exc}\n")
+                continue
             if args.show_chunks:
                 print(f"\n  queries: {result.queries}")
                 for c in result.chunks:
